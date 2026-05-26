@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ocean Hotel & Resort | Luxury Booking Portal</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Font Awesome for Hotel Icons -->
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <header class="header">
+      <div class="container navbar">
+        <a href="#" class="logo"
+          ><i class="fas fa-waves"></i> Ocean<span>Hotel</span></a
+        >
+        <input type="checkbox" id="menu-bar" />
+        <label for="menu-bar" class="fas fa-bars"></label>
+        <nav class="nav">
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#booking">Book Now</a></li>
+            <li><a href="#rooms">Our Rooms</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+            <li><a href="login.html" id="login-btn">  <i class="fa-solid fa-user"></i>  Login</a></li>
+          </ul>
+        </nav>
+        <button id="darkModeToggle" class="dark-btn">
+  <i class="fas fa-moon"></i>
+</button>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <span class="hero-subtitle">5-Star Luxury Beach Resort</span>
+        <h1>Where Comfort Meets the Ocean</h1>
+        <p>
+          Experience world-class hospitality, breathtaking oceanic vistas, and
+          tailored resort experiences built around your absolute comfort.
+        </p>
+        <a href="#booking" class="btn">Instant Reservation</a>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about section-padding">
+      <div class="container about-container">
+        <!-- Image Side -->
+        <div class="about-image">
+          <img src="Images/about-image.jpg" alt="Ocean Hotel" />
+        </div>
+
+        <!-- Text Side -->
+        <div class="about-content">
+          <span class="about-subtitle">About Ocean Hotel</span>
+
+          <h2>Enjoy Luxury and Comfort Near the Ocean</h2>
+
+          <p>
+            Ocean Hotel is a modern hotel located near the beautiful beach of
+            Mogadishu. We provide clean rooms, friendly service, and a relaxing
+            environment for families, tourists, and business travelers.
+          </p>
+
+          <p>
+            Our hotel offers comfortable rooms, free Wi-Fi, airport pickup,
+            delicious food, and 24/7 customer support to make your stay
+            enjoyable.
+          </p>
+
+          <!-- Small Features -->
+          <div class="about-features">
+            <div class="feature">
+              <h3>50+</h3>
+              <p>Luxury Rooms</p>
+            </div>
+
+            <div class="feature">
+              <h3>24/7</h3>
+              <p>Room Service</p>
+            </div>
+
+            <div class="feature">
+              <h3>4.9★</h3>
+              <p>Guest Rating</p>
+            </div>
+          </div>
+
+          <a href="#booking" class="btn">Book Your Stay</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Booking & Reservation Section (Crucial Form for Teacher) -->
+    <section id="booking" class="booking-section">
+      <div class="container">
+        <div class="booking-container">
+          <div class="booking-title">
+            <h3>
+              <i class="fas fa-calendar-check"></i> Check Availability & Book
+            </h3>
+          </div>
+          <form class="booking-form">
+            <div class="form-row">
+              <div class="form-item">
+                <label><i class="fas fa-sign-in-alt"></i> Check-In Date</label>
+                <input type="date" id="checkin" required />
+              </div>
+
+              <div class="form-item">
+                <label
+                  ><i class="fas fa-sign-out-alt"></i> Check-Out Date</label
+                >
+                <input type="date" id="checkout" required />
+              </div>
+
+              <div class="form-item">
+                <label><i class="fas fa-users"></i> Guests</label>
+
+                <select required>
+                  <option value="1">1 Adult</option>
+                  <option value="2">2 Adults</option>
+                  <option value="3">2 Adults + 1 Child</option>
+                  <option value="4">Family Suite</option>
+                </select>
+              </div>
+
+              <div class="form-item">
+                <label><i class="fas fa-bed"></i> Select Room Type</label>
+
+                <select id="roomType" required>
+                  <option value="">Select Room Type</option>
+
+                  <option value="80">Standard Single Room - $80</option>
+
+                  <option value="120">Double Room - $120</option>
+
+                  <option value="160">Ocean View Room - $160</option>
+
+                  <option value="180">Family Room - $180</option>
+
+                  <option value="199">Deluxe Ocean Room - $199</option>
+
+                  <option value="250">Executive Suite - $250</option>
+
+                  <option value="300">Deluxe Suite - $300</option>
+
+                  <option value="600">Presidential Villa - $600</option>
+                </select>
+              </div>
+
+              <div class="form-item btn-container">
+                <button
+                  type="button"
+                  class="btn-search"
+                  onclick="calculatePrice()"
+                >
+                  Check Rates
+                </button>
+
+                <div class="total-price">
+                  Total Cost:
+                  <span id="totalPrice">$0</span>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rooms Section with Feature-Rich Cards -->
+    <section id="rooms" class="rooms section-padding">
+      <div class="container">
+        <h2 class="section-title">Our Rooms & Tariffs</h2>
+        <div class="rooms-grid">
+          <!-- ROOM 1 -->
+          <div class="room-card">
+            <div class="room-img-container">
+              <img src="Images/singlebed.jpg" alt="Single Room" />
+              <span class="card-tag">Budget</span>
+            </div>
+
+            <div class="room-info">
+              <h3>Standard Single Room</h3>
+              <p>Simple and comfortable room for solo travelers.</p>
+
+              <div class="room-amenities">
+                <span><i class="fas fa-bed"></i> Single Bed</span>
+                <span><i class="fas fa-wifi"></i> Free Wi-Fi</span>
+                <span><i class="fas fa-wind"></i> AC</span>
+              </div>
+
+              <div class="card-footer">
+                <span class="price">$80 <sub>/ Night</sub></span>
+                <a href="#booking" class="btn-sm">Reserve</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ROOM 2 -->
+          <div class="room-card">
+            <div class="room-img-container">
+              <img src="Images/doublebed.jpg" />
+              <span class="card-tag">Popular</span>
+            </div>
+
+            <div class="room-info">
+              <h3>Double Room</h3>
+              <p>Perfect for couples with a cozy atmosphere.</p>
+
+              <div class="room-amenities">
+                <span><i class="fas fa-bed"></i> Double Bed</span>
+                <span><i class="fas fa-tv"></i> Smart TV</span>
+                <span><i class="fas fa-wifi"></i> Wi-Fi</span>
+              </div>
+
+              <div class="card-footer">
+                <span class="price">$120 <sub>/ Night</sub></span>
+                <a href="#booking" class="btn-sm">Reserve</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ROOM 3 -->
+          <div class="room-card">
+            <div class="room-img-container">
+              <img src="Images/Executive bed.jpg" />
+              <span class="card-tag VIP">Luxury</span>
+            </div>
+
+            <div class="room-info">
+              <h3>Executive Suite</h3>
+              <p>Spacious room with luxury services and comfort.</p>
+
+              <div class="room-amenities">
+                <span><i class="fas fa-bed"></i> King Bed</span>
+                <span><i class="fas fa-hot-tub"></i> Jacuzzi</span>
+                <span><i class="fas fa-concierge-bell"></i> Butler</span>
+              </div>
+
+              <div class="card-footer">
+                <span class="price">$250 <sub>/ Night</sub></span>
+                <a href="#booking" class="btn-sm">Reserve</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ROOM 4 -->
+          <div class="room-card">
+            <div class="room-img-container">
+              <img src="Images/family-room.jpg" />
+              <span class="card-tag">Family</span>
+            </div>
+
+            <div class="room-info">
+              <h3>Family Room</h3>
+              <p>Big room designed for families and groups.</p>
+
+              <div class="room-amenities">
+                <span><i class="fas fa-bed"></i> 2 Beds</span>
+                <span><i class="fas fa-tv"></i> TV</span>
+                <span><i class="fas fa-wifi"></i> Wi-Fi</span>
+              </div>
+
+              <div class="card-footer">
+                <span class="price">$180 <sub>/ Night</sub></span>
+                <a href="#booking" class="btn-sm">Reserve</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ROOM 5 -->
+          <div class="room-card">
+            <div class="room-img-container">
+              <img src="Images/deluxe-room.jpg" />
+              <span class="card-tag">Sea View</span>
+            </div>
+
+            <div class="room-info">
+              <h3>Ocean View Room</h3>
+              <p>Enjoy direct ocean view from your balcony.</p>
+
+              <div class="room-amenities">
+                <span><i class="fas fa-bed"></i> Queen Bed</span>
+                <span><i class="fas fa-water"></i> Sea View</span>
+                <span><i class="fas fa-wifi"></i> Wi-Fi</span>
+              </div>
+
+              <div class="card-footer">
+                <span class="price">$160 <sub>/ Night</sub></span>
+                <a href="#booking" class="btn-sm">Reserve</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ROOM 6 -->
+          <div class="room-card">
+            <div class="room-img-container">
+              <img src="Images/deluxeSuite.jpg" />
+              <span class="card-tag">Premium</span>
+            </div>
+
+            <div class="room-info">
+              <h3>Deluxe Suite</h3>
+              <p>Modern luxury suite with full services.</p>
+
+              <div class="room-amenities">
+                <span><i class="fas fa-bed"></i> King Bed</span>
+                <span><i class="fas fa-utensils"></i> Breakfast</span>
+                <span><i class="fas fa-spa"></i> Spa Access</span>
+              </div>
+
+              <div class="card-footer">
+                <span class="price">$300 <sub>/ Night</sub></span>
+                <a href="#booking" class="btn-sm">Reserve</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ROOM 7 -->
+          <div class="room-card">
+            <div class="room-img-container">
+              <img src="Images/presidential.jpg" />
+              <span class="card-tag VIP">VIP</span>
+            </div>
+
+            <div class="room-info">
+              <h3>Presidential Villa</h3>
+              <p>Ultimate luxury with private pool and chef.</p>
+
+              <div class="room-amenities">
+                <span><i class="fas fa-swimming-pool"></i> Pool</span>
+                <span><i class="fas fa-utensils"></i> Chef</span>
+                <span><i class="fas fa-car"></i> Transport</span>
+              </div>
+
+              <div class="card-footer">
+                <span class="price">$600 <sub>/ Night</sub></span>
+                <a href="#booking" class="btn-sm">Reserve</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section (What every hotel needs) -->
+    <!-- Services Section -->
+    <section id="services" class="services section-padding">
+      <div class="container">
+        <h2 class="section-title">Our Services</h2>
+
+        <div class="services-grid">
+          <!-- Service 1 -->
+          <div class="service-box">
+            <img src="Images/airport.jpg" alt="Airport Pickup" />
+
+            <h3>Airport Pickup</h3>
+
+            <p>
+              We provide safe and comfortable airport pickup for our guests.
+            </p>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="service-box">
+            <img src="Images/24 RoomService.jpg" alt="Room Service" />
+
+            <h3>24/7 Room Service</h3>
+
+            <p>Our hotel staff is ready to help you anytime day or night.</p>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="service-box">
+            <img src="Images/Fitness.jpg" alt="Fitness Center" />
+
+            <h3>Fitness Center</h3>
+
+            <p>Enjoy our modern gym with clean and comfortable equipment.</p>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="service-box">
+            <img src="Images/freeWifi.jpg" alt="Free WiFi" />
+
+            <h3>Free Wi-Fi</h3>
+
+            <p>Fast and free internet is available in all hotel rooms.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Hotel Photos Gallery Section -->
+    <section id="gallery" class="gallery section-padding">
+      <div class="container">
+        <h2 class="section-title">Inside Ocean Hotel</h2>
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <img src="Images/ga1.jpg" alt="Resort Poolside View" />
+          </div>
+          <div class="gallery-item">
+            <img src="Images/ga2.jpg" alt="Beachfront Cabanas" />
+          </div>
+          <div class="gallery-item">
+            <img src="Images/ga3.jpg" alt="Hotel Luxury Lobby" />
+          </div>
+          <div class="gallery-item">
+            <img src="Images/ga4.jpg" alt="Ensuite Clean Washroom" />
+          </div>
+          <div class="gallery-item">
+            <img src="Images/ga5.jpg" alt="Fine Seaview Dining Room" />
+          </div>
+          <div class="gallery-item">
+            <img src="Images/ga6.jpg" alt="Evening Suite Lounge" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Contact Section -->
+    <section id="contact" class="contact section-padding">
+      <div class="container contact-wrapper">
+        <div class="contact-info">
+          <h2>Connect With Support</h2>
+          <p>
+            Have operational queries, corporate group events, or special event
+            requirements? Contact our administration panel directly.
+          </p>
+          <div class="info-item">
+            <i class="fas fa-map-marked-alt"></i>
+            <div>
+              <h4>Hotel Location</h4>
+              <p>Lido Beach, Mogadishu, Somalia</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-headset"></i>
+            <div>
+              <h4>Phone Number</h4>
+              <p>+252 61 111111</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-envelope-open-text"></i>
+            <div>
+              <h4>Email Address</h4>
+              <p>reservations@oceanhotel.com</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full Form Component -->
+        <form
+          class="contact-form"
+          onsubmit="
+            event.preventDefault();
+            alert('your message has been sent successfully.');
+          "
+        >
+          <h3>Get in Touch</h3>
+          <div class="form-group">
+            <input type="text" placeholder="Your Full Name" required />
+          </div>
+          <div class="form-group">
+            <input
+              type="email"
+              placeholder="Your Active Email Address"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <select required>
+              <option value="" disabled selected>
+                Why are you contacting us?
+              </option>
+              <option value="booking">Modification of Existing Stay</option>
+              <option value="event">
+                Corporate Event / Wedding Venue Booking
+              </option>
+              <option value="feedback">Feedback & Customer Service Help</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <textarea
+              placeholder="Write out your clear message or special accommodations request here..."
+              rows="5"
+              required
+            ></textarea>
+          </div>
+          <button type="submit" class="btn">Transmit Message</button>
+        </form>
+      </div>
+    </section>
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <h3><i class="fas fa-waves"></i> Ocean Hotel</h3>
+          <p>
+            Delivering high-end architecture, secure check-in systems, and elite
+            custom ocean front vacations.
+          </p>
+        </div>
+        <div class="footer-links">
+          <h4>Hotel Services</h4>
+          <ul>
+            <li><a href="#booking">Book a room</a></li>
+            <li><a href="#rooms">Room Tariffs</a></li>
+            <li><a href="#services">Guest Services</a></li>
+            <li><a href="#contact">Contact Desk</a></li>
+          </ul>
+        </div>
+        <div class="footer-socials">
+          <h4>Verified Reviews</h4>
+          <div class="social-icons">
+            <a href="https://www.facebook.com/mustafabdullaahimohamud"
+              ><i class="fab fa-facebook-f"></i
+            ></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-snapchat"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+          </div>
+          <p class="status-indicator">
+            <i class="fas fa-circle"></i> Booking systems active
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Ocean Hotel & Resorts Inc. All rights reserved.</p>
+      </div>
+    </footer>
+    <script>
+      const checkin = document.getElementById("checkin");
+      const checkout = document.getElementById("checkout");
+      const roomType = document.getElementById("roomType");
+      const totalPrice = document.getElementById("totalPrice");
+
+      function calculatePrice() {
+        const checkinDate = new Date(checkin.value);
+        const checkoutDate = new Date(checkout.value);
+
+        const roomPrice = parseFloat(roomType.value);
+
+        if (!checkin.value || !checkout.value || !roomType.value) {
+          totalPrice.innerText = "$0";
+          return;
+        }
+
+        const timeDifference = checkoutDate - checkinDate;
+
+        const nights = timeDifference / (1000 * 60 * 60 * 24);
+
+        if (nights > 0) {
+          const total = nights * roomPrice;
+
+          totalPrice.innerText = "$" + total;
+        } else {
+          totalPrice.innerText = "Invalid Dates";
+        }
+      }
+
+      checkin.addEventListener("change", calculatePrice);
+      checkout.addEventListener("change", calculatePrice);
+      roomType.addEventListener("change", calculatePrice);
+      
+const darkBtn =
+document.getElementById("darkModeToggle");
+
+darkBtn.onclick = function(){
+
+    document.body.classList.toggle("dark-mode");
+
+}
+
+    </script>
+  </body>
+</html>
